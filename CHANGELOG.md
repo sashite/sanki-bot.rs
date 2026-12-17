@@ -3,6 +3,27 @@
 All notable changes to this service are documented in this file. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.12.1] — 2026-12-18
+
+The search engine of `sashite.sanki.kernel/2`. The fleet's own code does not
+change: the module named by the session's Rule System event was already its
+one oracle of state, legality and verdict.
+
+### Changed
+- **`sashite-sanki-player` 0.5 → 0.7**: the brain reads the pieces of
+  `kernel/2`. Under the new Rule System the brain of `kernel/1` is no longer
+  a brain: from the first piece the two kernels do not read alike, either the
+  module's tip does not parse and the Ply is not played, or the search's move
+  is not one the module admits and `play_ply`'s guard draws a legal one at
+  random in its place.
+- `sashite-sanki-kernel-wasm` 0.1 → 0.2 in the tests (the reference module's
+  library face), and the lock refreshed.
+
+### Added
+- A test that walks the guard along a game of each of the nine pairings
+  (`the_search_engine_and_the_module_agree_all_along_a_game`): at the start
+  alone, the brain of another kernel passes.
+
 ## [0.12.0] — 2026-09-21
 
 The bots answer rematches; they no longer ask for them — so two members of

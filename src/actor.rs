@@ -2199,4 +2199,58 @@ mod tests {
             );
         }
     }
+    #[test]
+    fn the_search_engine_and_the_module_agree_all_along_a_game() {
+        // The start says little: a search engine of another kernel agrees
+        // with the module there, and parts ways a few plies later, on the
+        // first piece the two do not read alike. So the same guard, walked
+        // along a game of each of the nine pairings — every other ply a move
+        // of the module's drawn at random, so that the games wander through
+        // captures, drops and promotions.
+        use crate::module::native::Native;
+        let describe = module::describe(&mut Native).unwrap();
+        let mut rng = SplitMix64::new(0x0b0e_2026);
+        for (pairing, start) in &describe.positions {
+            let mut feen = start.clone();
+            for ply in 0..60_u32 {
+                let legal = module::legal_moves(&mut Native, &feen).unwrap();
+                if legal.is_empty() {
+                    break;
+                }
+                let position = Position::parse(&feen)
+                    .unwrap_or_else(|e| panic!("{pairing}, ply {ply}: {feen}: {e:?}"));
+                let strength = Strength {
+                    max_depth: 1,
+                    tt_capacity: 1_024,
+                    seed: rng.next_u64(),
+                    ..Strength::default()
+                };
+                let ctx = PlayerContext {
+                    position: &position,
+                    occurrences: &sashite_sanki_player::Occurrences::new(),
+                    halfmove_clock: 0,
+                };
+                let limits = Limits {
+                    max_nodes: Some(100),
+                    should_stop: None,
+                };
+                let choice = choose(&ctx, &strength, &limits).unwrap();
+                let content = move_content(&choice.mv);
+                assert!(
+                    legal.contains(&content),
+                    "{pairing}, ply {ply}: {content} not among the module's legal moves in {feen}"
+                );
+                let played = if ply % 2 == 0 {
+                    content
+                } else {
+                    legal.get(rng.next_index(legal.len())).cloned().unwrap()
+                };
+                let applied = module::apply(&mut Native, &feen, &played).unwrap();
+                if applied.status != "ongoing" {
+                    break;
+                }
+                feen = applied.position;
+            }
+        }
+    }
 }
