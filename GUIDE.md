@@ -218,7 +218,7 @@ whole table.
 
 The engine is **probed at the bot's start**: launched, asked `hello`,
 configured, pinged; the bot refuses to start when the engine does not
-speak SEI 1, does not implement `sashite.sanki.kernel/1` for every pairing
+speak SEI 1, does not implement `sashite.sanki.kernel/2` for every pairing
 the bot may play, or rejects an option. The engine runs at the bot's
 priority; on a laptop that also does other things, `nice` is yours to add
 in a wrapper script named as the `command` (with absolute paths inside:

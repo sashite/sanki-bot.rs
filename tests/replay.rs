@@ -42,7 +42,7 @@ import sys, json
 def out(o):
     sys.stdout.write(json.dumps(o) + "\n"); sys.stdout.flush()
 HELLO = {"version": 1, "versions": [1], "engine": {"name": "recorded"},
-         "rules": {"sashite.sanki.kernel/1": {}}, "features": {},
+         "rules": {"sashite.sanki.kernel/2": {}}, "features": {},
          "options": {}}
 BOT = ["f7-f6", "b7-b6", "b8-c6", "g7-g6", "f6-f5", "e7-e6", "f8-a3", "c6-e5", "a3-f8", "e8-e7"]
 for line in sys.stdin:

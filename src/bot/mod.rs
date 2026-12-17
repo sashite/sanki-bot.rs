@@ -81,6 +81,10 @@ pub enum StartError {
     Rules(LoadError),
     /// The module's clock primitive disagrees with the client's arithmetic.
     ClockCheck(String),
+    /// The module reports another kernel than the one whose notation the
+    /// bot speaks to its engine ([`crate::sei::RULES`]); the kernel it
+    /// reports.
+    Kernel(String),
     /// The subscriptions could not be opened.
     Subscribe(String),
     /// The key is a person's (ADR-0045 §2).
@@ -104,6 +108,11 @@ impl std::fmt::Display for StartError {
             Self::Publisher(e) => write!(f, "publisher: {e}"),
             Self::Rules(e) => write!(f, "rule system: {e}"),
             Self::ClockCheck(e) => write!(f, "rule system: {e}"),
+            Self::Kernel(found) => write!(
+                f,
+                "rule system: its module reports the kernel {found:?}, and this bot plays {}",
+                crate::sei::RULES
+            ),
             Self::Subscribe(e) => write!(f, "subscribing: {e}"),
             Self::NotABotKey(refusal) => write!(f, "not a bot's key: {refusal}"),
             Self::UnknownRead(kind) => {

@@ -355,7 +355,7 @@ with open(sys.argv[1], "a") as f:
 def out(o):
     sys.stdout.write(json.dumps(o) + "\n"); sys.stdout.flush()
 HELLO = {"version": 1, "versions": [1], "engine": {"name": "dying"},
-         "rules": {"sashite.sanki.kernel/1": {}}, "features": {},
+         "rules": {"sashite.sanki.kernel/2": {}}, "features": {},
          "options": {"seed": {"type": "int", "default": 0, "min": 0, "max": 1000}}}
 for line in sys.stdin:
     r = json.loads(line); op = r["op"]; i = r["id"]

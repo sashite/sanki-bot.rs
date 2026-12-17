@@ -9,8 +9,11 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use serde_json::{Map, Value};
 
-/// The rules identifier the bot plays under (*SEI Rules Document — Sanki*).
-pub const RULES: &str = "sashite.sanki.kernel/1";
+/// The rules identifier the bot plays under (*SEI Rules Document — Sanki*):
+/// the kernel whose notation the client writes and reads, so that the
+/// identifier an engine is asked for and the PMN it is spoken in are one
+/// statement (`sashite.sanki.kernel/2`).
+pub const RULES: &str = sashite_sanki_client::notation::KERNEL;
 
 /// The features of §10 the host reads.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -268,7 +271,7 @@ mod tests {
         json!({
             "version": 1, "versions": [1],
             "engine": {"name": "Example", "version": "0.1.0"},
-            "rules": {"sashite.sanki.kernel/1": {"pairings": ["WW", "WJ", "JW", "JJ"]}},
+            "rules": {"sashite.sanki.kernel/2": {"pairings": ["WW", "WJ", "JW", "JJ"]}},
             "features": {"lines": {"max": 64}, "roots": {}, "strength": {"min": 800, "max": 2400}},
             "options": {
                 "threads": {"type": "int", "default": 1, "min": 1, "max": 64},
@@ -301,21 +304,28 @@ mod tests {
     }
 
     #[test]
+    fn the_rules_are_those_of_the_notation() {
+        // Written once, in the client; spelled here so that a change of
+        // kernel is seen where the engine is asked.
+        assert_eq!(RULES, "sashite.sanki.kernel/2");
+    }
+
+    #[test]
     fn absent_pairings_means_every_pairing_and_malformed_ones_none() {
         let a = Announcement::read(
-            json!({"version": 1, "rules": {"sashite.sanki.kernel/1": {}}})
+            json!({"version": 1, "rules": {"sashite.sanki.kernel/2": {}}})
                 .as_object()
                 .unwrap(),
         );
         assert!(a.plays("CC") && a.plays("JW"));
         let bad = Announcement::read(
-            json!({"version": 1, "rules": {"sashite.sanki.kernel/1": {"pairings": "all"}}})
+            json!({"version": 1, "rules": {"sashite.sanki.kernel/2": {"pairings": "all"}}})
                 .as_object()
                 .unwrap(),
         );
         assert!(!bad.plays("WW"));
         let wrong_version = Announcement::read(
-            json!({"version": 7, "rules": {"sashite.sanki.kernel/1": {}}})
+            json!({"version": 7, "rules": {"sashite.sanki.kernel/2": {}}})
                 .as_object()
                 .unwrap(),
         );

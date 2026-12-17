@@ -197,6 +197,24 @@ async fn a_persons_key_is_refused_at_start() {
 }
 
 #[tokio::test]
+async fn a_rule_system_of_another_kernel_is_refused_at_start() {
+    // The module is the rule whatever its kernel; the notation the bot
+    // speaks to its engine is one kernel's. A rule system whose module
+    // reports another is not served: the bot does not start.
+    let relay = MiniRelay::start().await;
+    let me = Keys::generate();
+    let spec = Spec::new("kappa", everyone(), String::new());
+    let mut prepared = prepared(&relay, &me, &spec).await;
+    assert_eq!(prepared.describe.kernel, sashite_sanki_bot::sei::RULES);
+    prepared.describe.kernel = "sashite.sanki.kernel/1".to_owned();
+    match sashite_sanki_bot::bot::start::start(prepared).await {
+        Err(StartError::Kernel(found)) => assert_eq!(found, "sashite.sanki.kernel/1"),
+        Ok(_) => panic!("a rule system of another kernel was served"),
+        Err(other) => panic!("{other}"),
+    }
+}
+
+#[tokio::test]
 async fn another_instance_of_the_library_halts_the_bot() {
     let relay = MiniRelay::start().await;
     let me = Keys::generate();

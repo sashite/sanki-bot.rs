@@ -15,7 +15,7 @@ of the organisation: crate **`sashite-<x>`** ↔ repository **`<x>.<lang>`**.
 | Concept | Specification | Repository | Crate / artefact | Role |
 |---|---|---|---|---|
 | The engine protocol | [SEI 1.0.0](https://sashite.dev/specs/sei/1.0.0/) | `sashite.dev` | — | how a host and an engine talk: JSON Lines, FEEN, PMN, SIN |
-| What SEI means for Sanki | *SEI Rules Document — Sanki* | `web-specs.md` (`rules/sei-sanki.md`) | identifier `sashite.sanki.kernel/1` | canonical FEEN and PMN, styles, pairings, modules |
+| What SEI means for Sanki | *SEI Rules Document — Sanki* | `web-specs.md` (`rules/sei-sanki.md`) | identifier `sashite.sanki.kernel/2` | canonical FEEN and PMN, styles, pairings, modules |
 | The rules | *Kernel — Sanki*, *Kernel ABI — Sanki* | [`sanki-engine.rs`](https://github.com/sashite/sanki-engine.rs), `sanki-kernel-wasm.rs` | [`sashite-sanki-engine`](https://crates.io/crates/sashite-sanki-engine), [`sashite-sanki-kernel-wasm`](https://crates.io/crates/sashite-sanki-kernel-wasm) (the module) | the only oracle; the PMN ↔ content converters |
 | The protocol client | ADR-0045 §1, the NIPs of [`sashite/nostr`](https://github.com/sashite/nostr) | [`sanki-client.rs`](https://github.com/sashite/sanki-client.rs) | [`sashite-sanki-client`](https://crates.io/crates/sashite-sanki-client) | the verbs: rule system, relay information, readers, drafts, publisher |
 | **The bot** | ADR-0045 §2–§7 | **`sanki-bot.rs`** (this repository) | **`sashite-sanki-bot`**, binary `sanki-bot` | one identity, one configuration, one SEI engine per game |

@@ -42,7 +42,7 @@ pub const DEFAULT_RELAY: &str = "wss://relay.sanki.app";
 /// under at this release. A bot under another rule system than the one a
 /// challenge names refuses it (`OtherRules`): after a revision of the
 /// module, configure `connection.rules`, or update the crate.
-pub const DEFAULT_RULES: &str = "000006e9da2118b7fdcdb87e13f0e30b1120676957b0b5ca9932e7b4756f9322";
+pub const DEFAULT_RULES: &str = "0000021e167251c0f296a8614411dd2405a2b48e2b7372141bed4ad6ec42f1ff";
 
 /// The built-in per-key rate: the relay's free tier.
 pub const DEFAULT_RATE_PER_MINUTE: u32 = 30;

@@ -9,6 +9,34 @@ Robotto's private body (`sashite-sanki-player-nostr-bot`), renamed and made
 public on 2026-09-28 as the starting point of this crate (ADR-0045 v4). They
 are kept below for the record; `sashite-sanki-bot` starts at 0.1.0.
 
+## [0.4.0] — 2026-12-17
+
+The rules of `sashite.sanki.kernel/2`.
+
+### Changed
+
+- **The built-in Rule System is that of `kernel/2`**: `DEFAULT_RULES` and the
+  example file name the event
+  `0000021e167251c0f296a8614411dd2405a2b48e2b7372141bed4ad6ec42f1ff`. A bot of
+  this release, run without a `rules` of its own, plays under it and refuses
+  a challenge founded under the rule system of `kernel/1` (`OtherRules`).
+- **The engine is asked for `sashite.sanki.kernel/2`.** The identifier the
+  bot names to its SEI engine is no longer written here: `sei::RULES` is the
+  kernel whose notation `sashite-sanki-client` writes and reads
+  (`notation::KERNEL`), so that the identifier and the PMN the engine is
+  spoken in are one statement. An engine of `kernel/1` does not announce
+  these rules, and is refused; `sashite-sanki-sei-player` 0.2 and
+  `sashite-sanki-sei-random-engine` 0.2 are the engines of this release.
+- **`sashite-sanki-client` 0.1 → 0.3**, and `sashite-sanki-engine` 0.13 in
+  the tests.
+
+### Added
+
+- **A rule system of another kernel is refused at start**
+  (`StartError::Kernel`): a module that reports another kernel than the one
+  the bot speaks to its engine would be played in a notation its engine does
+  not read. The bot says which kernel the module reports, and stops.
+
 ## [0.3.0] — 2026-09-28
 
 The built-in bot plays blitz and rapid, and the documentation takes anyone

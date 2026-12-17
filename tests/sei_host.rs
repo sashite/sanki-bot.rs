@@ -63,7 +63,7 @@ mode = sys.argv[1]
 def out(o):
     sys.stdout.write(json.dumps(o) + "\n"); sys.stdout.flush()
 HELLO = {"version": 1, "versions": [1], "engine": {"name": "scripted"},
-         "rules": {"sashite.sanki.kernel/1": {}}, "features": {"roots": {}, "advice": {}},
+         "rules": {"sashite.sanki.kernel/2": {}}, "features": {"roots": {}, "advice": {}},
          "options": {"threads": {"type": "int", "default": 1, "min": 1, "max": 8}}}
 if mode == "mute":
     time.sleep(30); sys.exit(0)

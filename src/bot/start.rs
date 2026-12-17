@@ -13,6 +13,7 @@ use std::time::Duration;
 use nostr_sdk::prelude::*;
 use sashite_sanki_client::clock;
 use sashite_sanki_client::module::Describe;
+use sashite_sanki_client::notation;
 use sashite_sanki_client::publisher::{Lease, Publisher, Settings};
 use sashite_sanki_client::relay::{RelayInfo, SESSION_KINDS};
 
@@ -123,7 +124,11 @@ pub async fn start(prepared: Prepared) -> Result<Started, StartError> {
         .map_err(StartError::Publisher)?;
     let publisher = Arc::new(publisher);
 
-    // 4. The rule system's clock check.
+    // 4. The rule system: its kernel is the one whose notation the bot
+    //    speaks to its engine, and its clock agrees with the client's.
+    if !notation::serves(&describe) {
+        return Err(StartError::Kernel(describe.kernel.clone()));
+    }
     {
         let mut oracle = oracle
             .lock()
