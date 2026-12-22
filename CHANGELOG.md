@@ -9,6 +9,27 @@ Robotto's private body (`sashite-sanki-player-nostr-bot`), renamed and made
 public on 2026-09-28 as the starting point of this crate (ADR-0045 v4). They
 are kept below for the record; `sashite-sanki-bot` starts at 0.1.0.
 
+## [0.5.0] — 2026-12-22
+
+The relay's `created_at` window, read per kind.
+
+### Changed
+
+- **`sashite-sanki-client` 0.3 → 0.4.** The *Self-Timed Timing Relay* profile
+  advertises its window in a top-level `limitation_by_kind` array of the
+  NIP-11 document, each entry listing the kinds it times, and no longer in
+  `limitation`. The client reads that advertisement, and still reads the
+  previous one from a relay that has not switched: the bot starts against
+  either, with the same window — its quarantine, its stamps and its waits
+  are those of the kinds of a game, not of the relay-wide bounds a document
+  may also state. A relay whose document covers no kind of a game, or admits
+  more than 5 s into the past on one, is refused as before
+  (`StartError::RelayInfo`).
+- **Breaking**, for a program that links this crate: the client's types in
+  its API (`RelayInfo` in `bot::start::Prepared`, the `Publisher`, the
+  drafts) are those of `sashite-sanki-client` 0.4. Nothing changes for the
+  binary or its configuration file.
+
 ## [0.4.0] — 2026-12-17
 
 The rules of `sashite.sanki.kernel/2`.

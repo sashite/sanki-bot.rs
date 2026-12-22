@@ -55,9 +55,7 @@ pub struct Prepared {
     pub oracle: SharedOracle,
     /// What the module describes.
     pub describe: Describe,
-    /// The quarantine, when not the relay's
-    /// (`created_at_upper_limit + created_at_lower_limit + 2` seconds):
-    /// a test's.
+    /// The quarantine, when not the relay's ([`quarantine_of`]): a test's.
     pub quarantine: Option<Duration>,
 }
 
@@ -77,7 +75,9 @@ pub struct Started {
         std::pin::Pin<Box<dyn futures_util::Stream<Item = ClientNotification> + Send>>,
 }
 
-/// The quarantine the relay's document prescribes.
+/// The quarantine the relay's document prescribes: the future and the past
+/// tolerance of its `created_at` window on the session kinds, and two
+/// seconds.
 #[must_use]
 pub fn quarantine_of(info: &RelayInfo) -> Duration {
     let secs = info
@@ -238,5 +238,35 @@ fn warn_on_acceptance(config: &Config, past_tolerance: u64) {
             needed,
             "accept_draw can never fire in a game at the shortest playable per-move share"
         );
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
+
+    use super::*;
+
+    #[test]
+    fn the_quarantine_is_the_window_of_the_session_kinds_and_two_seconds() {
+        // The window advertised per kind. The relay-wide forward bound of
+        // `limitation` — fifteen minutes on the reference relay — is not the
+        // window of a game's kinds, and is no part of the quarantine.
+        let per_kind = RelayInfo::from_json(
+            r#"{"limitation":{"created_at_upper_limit":900},
+                "limitation_by_kind":[{"kinds":[3418,3419,3420,3422,3423,3425],
+                    "created_at_lower_limit":1,"created_at_upper_limit":5}]}"#,
+        )
+        .unwrap();
+        assert_eq!(per_kind.check_self_timed(), Ok(()));
+        assert_eq!(quarantine_of(&per_kind), Duration::from_secs(8));
+        // The profile's previous advertisement, through `limitation`.
+        let previous = RelayInfo::from_json(
+            r#"{"limitation":{"created_at_lower_limit":1,"created_at_upper_limit":5,
+                "created_at_window_kinds":[3418,3419,3420,3422,3423,3425]}}"#,
+        )
+        .unwrap();
+        assert_eq!(previous.check_self_timed(), Ok(()));
+        assert_eq!(quarantine_of(&previous), Duration::from_secs(8));
     }
 }

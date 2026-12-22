@@ -163,7 +163,7 @@ writes to.
 
 | Key | Default | Meaning |
 |---|---|---|
-| `relay` | `"wss://relay.sanki.app"` | The only relay the bot talks to, and the clock every game is timed by. It must be *self-timed* (its NIP-11 document states a `created_at_lower_limit` of 5 s or less); the bot refuses to start otherwise. Another relay is another Sashité — the app's events name the relay they were made for. |
+| `relay` | `"wss://relay.sanki.app"` | The only relay the bot talks to, and the clock every game is timed by. It must be *self-timed* (its NIP-11 document states, for the kinds of a game, a `created_at_lower_limit` of 5 s or less); the bot refuses to start otherwise. Another relay is another Sashité — the app's events name the relay they were made for. |
 | `rules` | the Rule System of this release | The id (64 hex) of the kind-`3417` Rule System event the bot plays under: the WebAssembly module it loads is the only judge of legality and outcome. Change it only when Sashité publishes a new one; the app's founding events name it. |
 | `data_dir` | `<data root>/data` | Where the bot caches the rules and keeps its lease file (`<pubkey>.lock`: two instances with the same key on the same host refuse each other). Absolute. |
 | `rate_per_minute` | `30` | The relay's per-key limit (1–1,000), which NIP-11 does not advertise. Sashité's free tier is 30 events a minute; the bot keeps a tenth in reserve and refuses a configuration that could exceed the rest (see `[play.max_concurrent]`). Only raise it if your key really has a higher allowance. |

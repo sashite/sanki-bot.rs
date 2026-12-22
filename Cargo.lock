@@ -1480,7 +1480,7 @@ checksum = "d3c64dab0f7e9471b7ace3b496da79024f44e2f4933ebe39d294d0984f309f3c"
 
 [[package]]
 name = "sashite-sanki-bot"
-version = "0.4.0"
+version = "0.5.0"
 dependencies = [
  "futures-util",
  "hkdf",
@@ -1502,9 +1502,9 @@ dependencies = [
 
 [[package]]
 name = "sashite-sanki-client"
-version = "0.3.0"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3a651e46fac5d53a2cb227b1f2a510c65f0529127172430133d5cb1d188c7a0f"
+checksum = "767c3f30389e9120fc5d0883fa1376c339e9c0858c643b6c70b148aff94e5e53"
 dependencies = [
  "anyhow",
  "futures-util",

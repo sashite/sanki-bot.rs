@@ -97,9 +97,10 @@ files), its own process.
 `RUST_LOG` filters the log (`info` by default). The key never leaves its
 file: no environment variable, since the engine — a child process — would
 inherit it. The start refuses a relay that is not self-timed (its NIP-11
-`created_at_lower_limit` missing or above 5 s), a host whose latency or
-mining would stamp stale, a person's key, and a read the relay does not
-answer — nothing is written on an unknown state.
+document states no `created_at_lower_limit` of 5 s or less for the kinds of
+a game), a host whose latency or mining would stamp stale, a person's key,
+and a read the relay does not answer — nothing is written on an unknown
+state.
 
 **In the background, on macOS.** `sanki-bot.example.plist` is a LaunchAgent:
 started at login, restarted when it exits. Copy it, replace `kitsune` and
